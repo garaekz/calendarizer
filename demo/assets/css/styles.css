@@ -151,7 +151,7 @@ h2 {
 }
 
 /* CALENDAR WIDGET */
-calendarizer {
+calendarizer-io {
   margin-top: 1rem;
   display: block;
   align-self: start;
@@ -184,4 +184,10 @@ footer a:hover {
   transform: translateY(-2px);
   text-decoration: underline;
   transition: transform 0.2s ease;
+}
+
+.one-line-example calendarizer-io::part(button) {
+  background: #6633cc;
+  color: #fff;
+  border-radius: 999px;
 }

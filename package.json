@@ -18,7 +18,8 @@
     "./smoke": "./dist/calendarizer.smoke.min.js",
     "./warm": "./dist/calendarizer.warm.min.js",
     "./soft": "./dist/calendarizer.soft.min.js",
-    "./light": "./dist/calendarizer.light.min.js"
+    "./light": "./dist/calendarizer.light.min.js",
+    "./events": "./src/events.js"
   },
   "files": [
     "dist/",
@@ -39,7 +40,8 @@
     "build:full:dark": "node scripts/build.js --default=dark --mode=full",
     "build:full:neon": "node scripts/build.js --default=neon --mode=full",
     "build:dev": "node scripts/build.js --all --no-minify",
-    "dev": "npm run build:dev"
+    "dev": "npm run build:dev",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",

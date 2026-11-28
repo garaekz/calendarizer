@@ -26,7 +26,7 @@
       <section>
         <h2>🎨 Light Theme</h2>
         <p class="theme-name">theme="light"</p>
-        <calendarizer
+        <calendarizer-io
           theme="light"
           button="Add to Calendar"
           title="Product Launch"
@@ -36,13 +36,13 @@
           location="CDMX"
           organizer="mailto:test@calendarizer.test"
           content="🚀 We're launching something amazing!"
-        ></calendarizer>
+        ></calendarizer-io>
       </section>
 
       <section>
         <h2>🌙 Dark Theme</h2>
         <p class="theme-name">theme="dark"</p>
-        <calendarizer
+        <calendarizer-io
           theme="dark"
           button="Add to Calendar"
           title="Late Night Q&A"
@@ -52,13 +52,13 @@
           location="Online"
           organizer="mailto:test@calendarizer.test"
           content="An evening session to answer all your questions."
-        ></calendarizer>
+        ></calendarizer-io>
       </section>
 
       <section>
         <h2>🌡 Warm Theme</h2>
         <p class="theme-name">theme="warm"</p>
-        <calendarizer
+        <calendarizer-io
           theme="warm"
           button="Add to Calendar"
           title="Fireside Chat"
@@ -68,13 +68,13 @@
           location="Virtual"
           organizer="mailto:test@calendarizer.test"
           content="🔥 Intimate conversation with our founder."
-        ></calendarizer>
+        ></calendarizer-io>
       </section>
 
       <section>
         <h2>🧼 Smoke Theme</h2>
         <p class="theme-name">theme="smoke"</p>
-        <calendarizer
+        <calendarizer-io
           theme="smoke"
           button="Add to Calendar"
           title="Design Review"
@@ -84,13 +84,13 @@
           location="HQ Office"
           organizer="mailto:test@calendarizer.test"
           content="A clean and calm visual experience."
-        ></calendarizer>
+        ></calendarizer-io>
       </section>
 
       <section>
         <h2>💡 Neon Theme</h2>
         <p class="theme-name">theme="neon"</p>
-        <calendarizer
+        <calendarizer-io
           theme="neon"
           button="Add to Calendar"
           title="Hackathon Kickoff"
@@ -100,13 +100,13 @@
           location="Dev Center"
           organizer="mailto:test@calendarizer.test"
           content="💻 Bright lights, brilliant minds."
-        ></calendarizer>
+        ></calendarizer-io>
       </section>
 
       <section>
         <h2>🍦 Soft Theme</h2>
         <p class="theme-name">theme="soft"</p>
-        <calendarizer
+        <calendarizer-io
           theme="soft"
           button="Add to Calendar"
           title="Mental Health Session"
@@ -116,12 +116,12 @@
           location="Wellness Room"
           organizer="mailto:test@calendarizer.test"
           content="Gentle theme for peaceful topics."
-        ></calendarizer>
+        ></calendarizer-io>
       </section>
       <section>
         <h2>🌟 Default Theme</h2>
-        <p class="theme-name">No theme added, default: <code>dark</code></p>
-        <calendarizer
+        <p class="theme-name">No theme added, default: <code>light</code></p>
+        <calendarizer-io
           button="Add to Calendar"
           title="Weekly Sync"
           date-start="2025-07-09T11:00:00"
@@ -130,7 +130,19 @@
           location="Conference Room A"
           organizer="mailto:test@calendarizer.test"
           content="Weekly team sync to discuss progress and challenges."
-        ></calendarizer>
+        ></calendarizer-io>
+      </section>
+      <section>
+        <h2>Festival de tres días</h2>
+        <p class="theme-name">Inline · Google + ICS · Español</p>
+        <calendarizer-io title="Festival de invierno" date-start="2026-12-04"
+          date-end="2026-12-07" theme="dark" layout="inline" providers="google,ics"
+          lang="es-MX" label-ics="Descargar evento (.ics)"></calendarizer-io>
+      </section>
+      <section class="one-line-example">
+        <h2>Embed de una sola línea</h2>
+        <p class="theme-name">La URL configura el botón; ::part() le da el color.</p>
+        <script defer src="../dist/calendarizer.embed.min.js#title=Taller%20de%20Laravel&amp;start=2026-12-03T17%3A00&amp;end=2026-12-03T19%3A00&amp;tz=America%2FTijuana&amp;lang=es&amp;providers=google%2Cics"></script>
       </section>
     </div>
     <footer>

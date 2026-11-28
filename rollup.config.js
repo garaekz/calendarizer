@@ -31,6 +31,7 @@ const getRequiredThemes = () => {
       return [];
     case "full":
     case "umd":
+    case "embed":
       return themes; // Need all for bundle
     case "all":
       return themes; // Generate everything
@@ -55,8 +56,7 @@ const processThemeCss = async (theme) => {
 
     return result.css;
   } catch (error) {
-    console.warn(`⚠️  Error processing theme ${theme}:`, error.message);
-    return "";
+    throw new Error(`Could not process theme ${theme}`, { cause: error });
   }
 };
 
@@ -74,7 +74,7 @@ for (const theme of requiredThemes) {
 const escapeJson = (str) => JSON.stringify(str);
 
 // Determine output mode
-const outputMode = mode === "all" ? "both" : shouldMinify ? "both" : "normal";
+const outputMode = shouldMinify ? "both" : "normal";
 
 // Factory for builds
 const createBuild = (config) => {
@@ -109,7 +109,8 @@ const createBuild = (config) => {
         break;
 
       case "umd":
-        filename = `calendarizer.${minify ? "umd.min" : "umd"}.js`;
+      case "embed":
+        filename = `calendarizer.${type}${minify ? ".min" : ""}.js`;
         replacements = {
           __DEFAULT_THEME_CSS__: escapeJson(processedThemes[dt] || ""),
           __THEME_LIST__: escapeJson(processedThemes),
@@ -121,10 +122,10 @@ const createBuild = (config) => {
     }
 
     return {
-      input: "src/calendarizer.js",
+      input: type === "embed" ? "src/embed.js" : "src/calendarizer.js",
       output: {
         file: dist(filename),
-        format: type === "umd" ? "umd" : "esm",
+        format: type === "embed" ? "iife" : type === "umd" ? "umd" : "esm",
         ...(type === "umd" && { name: "Calendarizer" }),
         banner,
       },
@@ -155,7 +156,7 @@ if (mode === "theme" && !themes.includes(selectedTheme)) {
   );
 }
 if (
-  (mode === "full" || mode === "umd" || mode === "all") &&
+  (mode === "full" || mode === "umd" || mode === "embed" || mode === "all") &&
   !themes.includes(defaultTheme)
 ) {
   throw new Error(
@@ -166,7 +167,7 @@ if (
 // Logs
 console.log(`📦 Rollup mode: ${mode}`);
 if (mode === "theme") console.log(`🎨 Theme: ${selectedTheme}`);
-if (mode === "full" || mode === "umd" || mode === "all")
+if (mode === "full" || mode === "umd" || mode === "embed" || mode === "all")
   console.log(`🎨 Default theme: ${defaultTheme}`);
 console.log(`🔧 Minification: ${shouldMinify ? "Enabled" : "Disabled"}`);
 
@@ -185,10 +186,14 @@ export default defineConfig(() => {
     case "umd":
       return createBuild({ type: "umd", defaultTheme });
 
+    case "embed":
+      return createBuild({ type: "embed", defaultTheme });
+
     default: // "all"
       return [
         ...createBuild({ type: "full", defaultTheme }),
         ...createBuild({ type: "umd", defaultTheme }),
+        ...createBuild({ type: "embed", defaultTheme }),
         ...createBuild({ type: "core" }),
         ...themes.flatMap((theme) => createBuild({ type: "theme", theme })),
       ];
