@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Calendarizer embed smoke test</title>
+<style>
+  #local calendarizer-io::part(button) { background: rgb(12, 34, 56); }
+  #local calendarizer-io::part(option) { color: rgb(9, 88, 77); }
+</style>
+<div id="local">
+  <script defer src="../dist/calendarizer.embed.min.js#title=Caf%C3%A9%20%26%20c%C3%B3digo&amp;start=2026-12-04&amp;providers=google&amp;theme=dark&amp;themeUrl=%2Ftest%2Fembed-theme.css"></script>
+</div>
+<div id="second">
+  <script defer src="../dist/calendarizer.embed.min.js#title=Otro%20evento&amp;start=2026-12-05&amp;providers=ics"></script>
+</div>
+<div id="remote"></div>
+<div id="cancelled"></div>
+<div id="unavailable"></div>
+<script>
+  if (new URLSearchParams(location.search).has("hosted")) {
+    for (const [container, id] of [["remote", "evt_test"], ["cancelled", "evt_cancel"], ["unavailable", "evt_unavailable"]]) {
+      const script = document.createElement("script");
+      script.src = "https://cdn.calendarizer.test/dist/calendarizer.embed.min.js#eventId=" + id +
+        "&title=Stale&start=2026-12-01&theme=dark&lang=es&providers=google";
+      document.getElementById(container).append(script);
+    }
+  }
+</script>

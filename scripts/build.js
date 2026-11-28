@@ -4,7 +4,7 @@ import { spawn } from "child_process";
 
 // Available themes for validation
 const THEMES = ["light", "dark", "warm", "smoke", "neon", "soft"];
-const MODES = ["all", "full", "theme", "core", "umd"];
+const MODES = ["all", "full", "theme", "core", "umd", "embed"];
 
 // Parse CLI args like --theme=smoke into { THEME: "smoke" }
 const args = process.argv.slice(2).reduce((acc, arg) => {
@@ -90,7 +90,7 @@ if ((has("DEFAULT") || has("DEFAULT_THEME")) && (has("THEME") || has("CORE"))) {
 }
 
 // Infer build mode
-let mode;
+let mode = "all";
 
 if (has("CORE")) {
   mode = "core";
@@ -142,5 +142,5 @@ rollup.on("close", (code) => {
   } else {
     console.error(`❌ Build failed with exit code ${code}`);
   }
-  process.exit(code);
+  process.exit(code ?? 1);
 });

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Calendarizer browser smoke test</title>
+<form id="host">
+  <calendarizer-io id="widget" title="Festival" date-start="2026-12-04" date-end="2026-12-07"
+    providers="google,ics" lang="es" label-ics="Descargar evento" theme="dark"></calendarizer-io>
+</form>
+<pre id="result">pending</pre>
+<script type="module">
+const result = document.querySelector("#result");
+const check = (condition, message) => { if (!condition) throw new Error(message); };
+try {
+  await import("../dist/calendarizer.min.js");
+  check(customElements.get("calendarizer-io"), "the packaged bundle must register the valid tag");
+  const widget = document.querySelector("#widget");
+  const shadow = widget.shadowRoot;
+  const button = shadow.querySelector("button");
+  check(button.type === "button", "the inner button must not submit a containing form");
+  check(button.textContent.trim() === "Agregar al calendario", "Spanish button label");
+  check(shadow.querySelector("ul").hidden, "the collapsed list must be hidden");
+  button.click();
+  check(button.getAttribute("aria-expanded") === "true" && !shadow.querySelector("ul").hidden, "click opens disclosure");
+  const links = [...shadow.querySelectorAll("a")];
+  check(links.length === 2 && links[1].textContent === "Descargar evento", "provider filter and custom label");
+  check(new URL(links[0].href).searchParams.get("dates") === "20261204/20261207", "all-day Google range");
+  const ics = await (await fetch(links[1].href)).text();
+  check(ics.includes("DTEND;VALUE=DATE:20261207"), "real .ics blob contains exclusive end date");
+  links[0].focus();
+  links[0].dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true, composed: true}));
+  check(button.getAttribute("aria-expanded") === "false" && shadow.activeElement === button, "Escape closes and restores focus");
+  widget.setAttribute("button", "<b>Literal</b>");
+  check(!shadow.querySelector("button b") && shadow.querySelector("button").textContent.includes("<b>"), "label is plain text");
+  widget.remove();
+  document.querySelector("#host").append(widget);
+  check(widget.shadowRoot === shadow && shadow.querySelectorAll("button").length === 1, "detach and reconnect");
+  widget.setAttribute("layout", "inline");
+  check(!shadow.querySelector("button") && !shadow.querySelector("ul").hidden, "inline shows direct links");
+  widget.setAttribute("date-end", "2026-12-01");
+  check(shadow.querySelectorAll("a").length === 0 && shadow.querySelector('[role=status]').textContent, "invalid dates cannot publish bad links");
+  result.textContent = "PASS";
+} catch (error) {
+  result.textContent = "FAIL: " + error.message;
+}
+</script>
